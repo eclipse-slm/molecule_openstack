@@ -1,0 +1,29 @@
+{
+	"name": "molecule-openstack",
+	"image": "ghcr.io/eclipse-slm/molecule:26.3.0",
+  	"initializeCommand": "docker pull ghcr.io/eclipse-slm/molecule:26.3.0 && if not exist .devcontainer\\local.env type nul > .devcontainer\\local.env",
+	"containerUser": "root",
+	"runArgs": [
+		"--privileged",
+		"--device",
+		"/dev/fuse",
+		"--hostname=molecule-openstack",
+		"--env-file=.devcontainer/local.env",
+		"--volume=/var/run/docker.sock:/var/run/docker.sock"
+	],
+	"updateRemoteUserUID": true,
+	"mounts": [
+		"source=${localEnv:USERPROFILE}/.gitconfig,target=/root/.gitconfig,type=bind,consistency=cached",
+		"source=${localEnv:USERPROFILE}/.kube/config,target=/root/.kube/config,type=bind,consistency=cached",
+		"source=${localEnv:USERPROFILE}/.claude,target=/root/.claude,type=bind,consistency=cached"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"redhat.ansible",
+				"ms-python.python",
+				"anthropic.claude-code"
+			]
+		}
+	}
+}
