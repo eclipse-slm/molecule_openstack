@@ -13,6 +13,7 @@ default_ssh_username:
   Ubuntu 20: ubuntu
   Ubuntu 22: ubuntu
   Ubuntu 24: ubuntu
+  Ubuntu 26: ubuntu
   Debian 11: debian
   Debian 12: debian
   Debian 13: debian
